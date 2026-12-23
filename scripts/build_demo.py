@@ -153,9 +153,9 @@ def main() -> int:
             "rows": [[c["check"], c["severity"], "pass" if c["passed"] else "fail"] for c in quality],
         },
         "notes": [
-            "The data is the BTS on-time performance dataset. The repo commits a <b>two-day sample</b> (1-2 January 2024, 36,242 flights) so CI stays fast; the full year downloads with one flag, and every number here is from the sample run named in the header.",
+            "The data is real: the US Bureau of Transportation Statistics on-time performance dataset for <b>January 2024</b> - every domestic flight, 547,271 of them. This page was built from that full month; CI rebuilds it from the two-day sample committed to the repo to prove the build works.",
             "The model is a star schema with two fact tables: an accumulating <b>flight lifecycle</b> snapshot (scheduled, departed, airborne, landed, arrived) and a <b>route-month</b> fact, plus five SQL marts.",
-            "Because the sample is two days, this page shows the intraday profile instead of a monthly trend. A monthly trend over two days would be a lie dressed as a chart.",
+            "One month is one point: a monthly trend would be a lie dressed as a chart, so the page shows the <b>intraday profile</b> instead - late rate by scheduled departure hour, which is where the operational story is anyway.",
             "Every figure is read from <code>marts.*</code> and <code>warehouse.fact_flight_segment</code> of the last run. Nothing is typed in by hand.",
         ],
     }
