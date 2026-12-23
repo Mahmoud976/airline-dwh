@@ -1,4 +1,15 @@
-# Airline operations data warehouse
+# US domestic flights — on-time performance warehouse
+
+[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://mahmoud976.github.io/airline-dwh/)
+[![CI](https://github.com/Mahmoud976/airline-dwh/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahmoud976/airline-dwh/actions/workflows/ci.yml)
+
+### ▶ [Open the live dashboard](https://mahmoud976.github.io/airline-dwh/)
+
+[![Dashboard](docs/screenshot-desktop.png)](https://mahmoud976.github.io/airline-dwh/)
+
+*Built by the pipeline, not by hand: `make demo` reads the marts and the fact table and renders
+one self-contained page - on-time performance by airline, delay causes by BTS attribution,
+airport activity, the busiest routes and the twenty-one quality checks of the last run.*
 
 A Kimball dimensional model for airline operations, built from one month of
 real US Bureau of Transportation Statistics flight data: **547,271 flights,
@@ -175,3 +186,14 @@ US Bureau of Transportation Statistics, *Airline On-Time Performance*
 (TranStats). Public domain, no account, one zip per month:
 <https://www.transtats.bts.gov/>. January 2024 is the month used in the results
 above; `make run` re-downloads it.
+
+## Honest limits
+
+- **The committed data is a two-day sample** (1-2 January 2024, 36,242 flights) so CI stays fast
+  and the repo stays small. The full BTS year is one download away and the pipeline handles it
+  unchanged, but every number on the dashboard comes from the sample run it names.
+- **No monthly trend on the dashboard.** Two days cannot support one, so the page shows the
+  intraday profile instead of a chart that would imply a time series it does not have.
+- **DuckDB, not a warehouse.** The star schema and the SQL are portable; the engine is a file.
+- **The lifecycle snapshot is accumulating, not streaming.** Stages are updated as each flight
+  progresses within a batch run; real-time gate events would be the streaming version.

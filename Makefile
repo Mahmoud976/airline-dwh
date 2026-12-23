@@ -1,7 +1,7 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: help install run sample test clean
+.PHONY: demo  help install run sample test clean
 
 help:
 	@echo "make install  - install python dependencies"
@@ -21,6 +21,9 @@ sample:
 
 test:
 	$(PY) -m pytest
+
+demo:
+	$(PY) scripts/build_demo.py
 
 clean:
 	rm -rf data/raw data/*.duckdb data/*.duckdb.wal reports/*.json
