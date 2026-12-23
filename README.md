@@ -1,19 +1,39 @@
 # US domestic flights — on-time performance warehouse
 
-[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 [![CI](https://github.com/Mahmoud976/airline-dwh/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahmoud976/airline-dwh/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
+[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 
 ### ▶ [Open the live dashboard](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 
-<sub>The page is the committed build in <code>docs/</code>, served as HTML by raw.githack. The GitHub Actions workflow in <code>.github/workflows/pages.yml</code> publishes the same file to GitHub Pages if Pages is switched on for the repository.</sub>
+547,271 flights modelled as an accumulating lifecycle snapshot plus a route-month fact: on-time performance, BTS delay attribution, airport activity and a five-stage funnel.
 
 [![Dashboard](docs/screenshot-desktop.png)](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 
 <p align="center"><img src="docs/screenshot-phone.png" width="300" alt="The dashboard on a phone"></p>
 
-*Built by the pipeline, not by hand: `make demo` reads the marts and the fact table and renders
-one self-contained page - on-time performance by airline, delay causes by BTS attribution,
-airport activity, the busiest routes and the twenty-one quality checks of the last run.*
+<sub>The dashboard is the committed build in <code>docs/</code>, served as HTML by raw.githack (it shows a notice page first; one click opens the dashboard). The workflow in <code>.github/workflows/pages.yml</code> publishes the same file to GitHub Pages if Pages is switched on for the repository.</sub>
+
+## Architecture
+
+![Architecture](docs/logical-model.svg)
+
+## What this proves
+
+- **Three fact tables, not one.** A transaction fact at flight-segment grain, an accumulating snapshot that tracks each flight through scheduled, departed, airborne, landed and arrived, and a route-month fact for reporting. That is the part most portfolio projects skip.
+- **Attribution, done honestly.** Delay minutes come from the BTS cause columns, which are only filled for flights 15+ minutes late, so they are summed rather than averaged - and the README says so.
+- **Twenty-one quality checks** at the end of every run, including lifecycle-stage monotonicity and foreign keys; a critical failure fails the run.
+- **A dashboard built from the marts**, including the intraday late-rate profile that a monthly chart would have hidden.
+
+## What I would say in an interview
+
+- The modelling decision worth defending is the accumulating snapshot: it answers 'where do flights get stuck' without scanning the transaction fact five times.
+- Delay causes are recorded only for flights 15+ minutes late, so the shares are of delay minutes among late flights, not of all flights. Getting that wrong is the classic mistake with this dataset.
+- The two-day sample in the repo keeps CI fast; the full January month is one flag away, and the published dashboard was built from it.
+- What I would do next: stream gate events into the lifecycle snapshot instead of updating it in batch.
+
+## The project
 
 A Kimball dimensional model for airline operations, built from one month of
 real US Bureau of Transportation Statistics flight data: **547,271 flights,
