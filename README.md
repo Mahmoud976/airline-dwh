@@ -7,6 +7,8 @@
 
 [![Dashboard](docs/screenshot-desktop.png)](https://mahmoud976.github.io/airline-dwh/)
 
+<p align="center"><img src="docs/screenshot-phone.png" width="300" alt="The dashboard on a phone"></p>
+
 *Built by the pipeline, not by hand: `make demo` reads the marts and the fact table and renders
 one self-contained page - on-time performance by airline, delay causes by BTS attribution,
 airport activity, the busiest routes and the twenty-one quality checks of the last run.*
