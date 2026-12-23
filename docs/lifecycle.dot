@@ -1,0 +1,15 @@
+digraph lifecycle {
+  graph [rankdir=TB, nodesep=0.3, ranksep=0.38, bgcolor="white", pad=0.2, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#c3ccd8", margin="0.16,0.10"];
+  edge [color="#7d8da1", penwidth=1.3, arrowsize=0.8];
+
+  scheduled [label="1 scheduled\nsched_dep_ts", fillcolor="#eef2f7"];
+  departed  [label="2 departed\nactual_dep_ts\ndep_delay_min", fillcolor="#e8f1fa"];
+  airborne  [label="3 airborne\nwheels_off_ts\ntaxi_out_min", fillcolor="#e8f1fa"];
+  landed    [label="4 landed\nwheels_on_ts\nair_time_min", fillcolor="#e8f1fa"];
+  arrived   [label="5 arrived\nactual_arr_ts\ntaxi_in_min · arr_delay_min", fillcolor="#e9f4ee"];
+  cancelled [label="0 cancelled\nreason_key", fillcolor="#fbeaea"];
+
+  scheduled -> departed -> airborne -> landed -> arrived;
+  scheduled -> cancelled [style=dashed, label=" never departed "];
+}

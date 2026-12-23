@@ -1,0 +1,27 @@
+digraph airline_star {
+  graph [rankdir=LR, splines=ortho, nodesep=0.28, ranksep=0.55, bgcolor="white", pad=0.25, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#c3ccd8", margin="0.14,0.08"];
+  edge [color="#7d8da1", penwidth=1.2, arrowhead=crow, arrowsize=0.7];
+
+  subgraph cluster_dims {
+    label="CONFORMED DIMENSIONS"; fontsize=10; fontcolor="#5a6b80"; style="dashed,rounded"; color="#c3ccd8";
+    dim_date      [label="dim_date\ndate_key · day · month · year", fillcolor="#e9f4ee"];
+    dim_airline   [label="dim_airline\nairline_key · code · iata", fillcolor="#e9f4ee"];
+    dim_airport   [label="dim_airport\nairport_key · code · city · state\nrole playing: origin and dest", fillcolor="#e9f4ee"];
+    dim_route     [label="dim_route\nroute_key · origin-dest · distance band", fillcolor="#e9f4ee"];
+    dim_aircraft  [label="dim_aircraft\naircraft_key · tail number", fillcolor="#e9f4ee"];
+    dim_reason    [label="dim_cancellation_reason\nreason_key · A/B/C/D", fillcolor="#e9f4ee"];
+  }
+
+  subgraph cluster_facts {
+    label="FACTS"; fontsize=10; fontcolor="#5a6b80"; style="dashed,rounded"; color="#c3ccd8";
+    fact_seg  [label="fact_flight_segment\nTRANSACTION · one flight leg", fillcolor="#e8f1fa"];
+    fact_snap [label="fact_route_month\nPERIODIC SNAPSHOT\nairline x route x month", fillcolor="#fdeee4"];
+    fact_life [label="fact_flight_lifecycle\nACCUMULATING SNAPSHOT\nscheduled to arrived", fillcolor="#f7f4ec"];
+  }
+
+  dim_date -> fact_seg; dim_airline -> fact_seg; dim_airport -> fact_seg;
+  dim_route -> fact_seg; dim_aircraft -> fact_seg; dim_reason -> fact_seg;
+  dim_date -> fact_snap; dim_airline -> fact_snap; dim_route -> fact_snap;
+  dim_date -> fact_life;
+}
