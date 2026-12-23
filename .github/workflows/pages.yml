@@ -1,8 +1,8 @@
 name: Pages
 
 on:
-  push:
-    branches: [main]
+  # Kept ready for when Pages is switched on for this repository; not triggered on
+  # push so a repository without Pages does not show a failing check on every commit.
   workflow_dispatch:
 
 permissions:
