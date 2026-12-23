@@ -1,11 +1,13 @@
 # US domestic flights — on-time performance warehouse
 
-[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://mahmoud976.github.io/airline-dwh/)
+[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 [![CI](https://github.com/Mahmoud976/airline-dwh/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahmoud976/airline-dwh/actions/workflows/ci.yml)
 
-### ▶ [Open the live dashboard](https://mahmoud976.github.io/airline-dwh/)
+### ▶ [Open the live dashboard](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 
-[![Dashboard](docs/screenshot-desktop.png)](https://mahmoud976.github.io/airline-dwh/)
+<sub>The page is the committed build in <code>docs/</code>, served as HTML by raw.githack. The GitHub Actions workflow in <code>.github/workflows/pages.yml</code> publishes the same file to GitHub Pages if Pages is switched on for the repository.</sub>
+
+[![Dashboard](docs/screenshot-desktop.png)](https://raw.githack.com/Mahmoud976/airline-dwh/main/docs/index.html)
 
 <p align="center"><img src="docs/screenshot-phone.png" width="300" alt="The dashboard on a phone"></p>
 
